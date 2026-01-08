@@ -1,47 +1,34 @@
 body {
-    font-family: Arial, sans-serif;
-    padding-top: 70px;
-}
-
-.navbar {
-    background-color: #0d6efd;
+    scroll-behavior: smooth;
 }
 
 .hero {
+    height: 100vh;
+    background: linear-gradient(180deg, #4c735b, #91f2f9);
+    color: rgba(59, 7, 53, 0.825);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 100px 20px;
-    background-color: #f8f9fa;
 }
 
 .hero span {
-    color: #0d6efd;
+    color: rgb(117, 252, 229);
 }
 
-section {
-    margin: 60px auto;
+.section {
+    padding: 80px ;
+    background: linear-gradient(180deg, #49d5ff, #25fff4);
 }
 
-.project-box {
-    border: 1px solid #ccc;
-    padding: 20px;
-    margin-bottom: 30px;
+ul {
+    list-style: none;
+    padding: 0;
 }
 
-input, textarea, button {
-    width: 100%;
-    margin-top: 10px;
+ul li {
+    background: #083b37;
     padding: 8px;
-}
 
-button {
-    background-color: #0d6efd;
-    color: white;
-    border: none;
-}
-
-footer {
-    background-color: #0d6efd;
-    color: white;
-    text-align: center;
-    padding: 15px;
 }

@@ -1,43 +1,34 @@
-// EmailJS Init
-emailjs.init("YOUR_PUBLIC_KEY");
-
-// Weather App
 function getWeather() {
     const city = document.getElementById("city").value;
+    const result = document.getElementById("weatherResult");
 
-    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=YOUR_API_KEY&units=metric`)
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("weatherResult").innerText =
-                "Temperature: " + data.main.temp + " °C";
-        })
-        .catch(() => {
-            document.getElementById("weatherResult").innerText = "City not found";
-        });
+    if (city === "") {
+        result.textContent = "Please enter a city name";
+        return;
+    }
+
+   
+    result.textContent = `Weather in ${city}: 28°C, Sunny`;
 }
 
-// To Do App
+
 function addTask() {
-    const task = document.getElementById("taskInput").value;
-    if (task === "") return;
+    const input = document.getElementById("taskInput");
+    const list = document.getElementById("taskList");
+
+    if (input.value === "") return;
 
     const li = document.createElement("li");
-    li.textContent = task;
-    document.getElementById("taskList").appendChild(li);
+    li.textContent = input.value;
+    li.onclick = () => li.remove();
 
-    document.getElementById("taskInput").value = "";
+    list.appendChild(li);
+    input.value = "";
 }
 
-// Contact Form
+
 document.getElementById("contactForm").addEventListener("submit", function(e) {
     e.preventDefault();
-
-    emailjs.send("service_id", "template_id", {
-        name: name.value,
-        email: email.value,
-        message: message.value
-    }).then(() => {
-        alert("Message sent successfully");
-        document.getElementById("contactForm").reset();
-    });
+    document.getElementById("formStatus").textContent =
+        "Message sent successfully (Email API integration pending)";
 });
